@@ -1,0 +1,185 @@
+/** @file matrix.h
+ * @brief Deklaracja klasy matrix.
+ */
+/** @file matrix.cpp
+ * @brief Implementacja operacji klasy matrix.
+ */
+/** @file main.cpp
+ * @brief Przykłady użycia klasy i sprawdzenia wyników.
+ */
+/** @class matrix
+ * @brief Kwadratowa macierz int przechowywana w unique_ptr<int[]>.
+ * @details Współrzędne wierszowe są liczone od zera. Dane są przechowywane
+ * w jednej tablicy. Nagłówek zawiera również deklaracje operatorów bez definicji.
+ * @author Dawid Plewa
+ * @author Pyrdoł Jakub
+ * @author Tymoteusz Zaczyk
+ */
+/** @var int matrix::n
+ * @brief Wymiar logiczny; 0 oznacza pusty obiekt.
+ */
+/** @var std::size_t matrix::pojemnosc
+ * @brief Liczba zaalokowanych elementów int.
+ */
+/** @var std::unique_ptr<int[]> matrix::dane
+ * @brief Wyłączny właściciel bufora tablicowego.
+ */
+/** @fn matrix::matrix()
+ * @brief Tworzy pusty obiekt bez alokacji.
+ * @details Pola n i pojemnosc pozostają równe 0, dane jest pustym unique_ptr.
+ */
+/** @fn matrix::matrix(int n)
+ * @brief Tworzy wyzerowaną macierz o dodatnim wymiarze.
+ * @details Wywołuje alokuj(n). Niedodatni wymiar powoduje invalid_argument; rozmiar poza zakresem length_error; brak pamięci bad_alloc.
+ */
+/** @fn matrix::matrix(int n, int* t)
+ * @brief Tworzy macierz i kopiuje n*n elementów tablicy.
+ * @details n to dodatni wymiar. t musi wskazywać co najmniej n*n liczb int. nullptr powoduje invalid_argument. Dane są kopiowane wierszowo.
+ */
+/** @fn matrix::matrix(const matrix& m)
+ * @brief Wykonuje głęboką kopię macierzy.
+ * @details Źródło m nie jest modyfikowane. Kopia pustego obiektu nie alokuje pamięci. Kopiowana jest aktywna część, nie nadmiarowa pojemność.
+ */
+/** @fn matrix::~matrix()
+ * @brief Zwalnia zasoby przez domyślny destruktor.
+ * @details Pole unique_ptr<int[]> samodzielnie zwalnia bufor tablicowy.
+ */
+/** @fn matrix& matrix::alokuj(int n)
+ * @brief Ustawia wymiar i alokuje pamięć tylko, gdy brakuje pojemności.
+ * @details Dodatni n oznacza nowy wymiar. Nowy bufor jest zerowany i nie zachowuje starych danych. Przy wystarczającej pojemności zmienia się tylko n; nie następuje przeliczanie układu ani zerowanie. Zwraca *this.
+ */
+/** @fn void matrix::sprawdz(int x, int y) const
+ * @brief Kontroluje indeksy wiersza i kolumny.
+ * @details x i y muszą należeć do 0..n-1. Poza zakresem zgłasza out_of_range, także dla odczytu pustego obiektu.
+ */
+/** @fn matrix& matrix::wstaw(int x, int y, int wartosc)
+ * @brief Wpisuje wartość do komórki o indeksie x*n+y.
+ * @details x oznacza wiersz, y kolumnę; indeksy od 0. wartosc jest zapisywaną liczbą int. Zwraca *this.
+ */
+/** @fn int matrix::pokaz(int x, int y)
+ * @brief Odczytuje wartość elementu z kontrolą indeksów.
+ * @details x oznacza wiersz, y kolumnę. Wartość jest odczytywana przez indeks x*n+y. Niepoprawne współrzędne powodują out_of_range.
+ */
+/** @fn matrix& matrix::kolumna(int x, int* t)
+ * @brief Wpisuje tablicę do wybranej kolumny.
+ * @details x oznacza kolumnę. t ma co najmniej n elementów i nie może być nullptr. Pozostałe komórki są zachowane. Zwraca *this.
+ */
+/** @fn matrix& matrix::wiersz(int y, int* t)
+ * @brief Wpisuje tablicę do wybranego wiersza.
+ * @details y oznacza numer wiersza. t ma co najmniej n elementów i nie może być nullptr. Pozostałe komórki są zachowane. Zwraca *this.
+ */
+/** @fn matrix& matrix::dowroc()
+ * @brief Transponuje macierz w miejscu.
+ * @details Zamienia pary (i,j) i (j,i) dla j>i. Główna przekątna nie zmienia się. Pusty obiekt pozostaje pusty. Zwraca *this.
+ */
+/** @fn matrix& matrix::losuj()
+ * @brief Wypełnia wszystkie elementy cyframi 0..9.
+ * @details Przy każdym wywołaniu tworzy lokalny mt19937 z ziarnem random_device. Zwraca *this; pusty bufor nie jest zapisywany.
+ */
+/** @fn matrix& matrix::losuj(int x)
+ * @brief Losuje cyfry do x różnych komórek.
+ * @details Wymaga 0<=x<=n*n. Wybiera miejsca częściowym tasowaniem wektora indeksów. Pozostałe wartości są zachowane; zero jest dozwoloną cyfrą. Błędne x powoduje invalid_argument. Zwraca *this.
+ */
+/** @fn matrix& matrix::diagonalna(int* t)
+ * @brief Wpisuje tablicę na główną przekątną, a poza nią zera.
+ * @details Deleguje do diagonalna_k(0,t). t musi mieć co najmniej n elementów. Zwraca *this.
+ */
+/** @fn matrix& matrix::diagonalna_k(int k, int* t)
+ * @brief Wpisuje przesuniętą przekątną i zeruje pozostałe komórki.
+ * @details Wymaga -n<k<n. Dodatnie k przesuwa przekątną w górę, ujemne w dół. t zawiera co najmniej n-abs(k) liczb. Niepoprawne k powoduje out_of_range, nullptr invalid_argument. Zwraca *this.
+ */
+/** @fn matrix& matrix::przekatna()
+ * @brief Wpisuje 1 na głównej przekątnej i 0 poza nią.
+ * @details Każda komórka otrzymuje wynik i==j. Zwraca *this.
+ */
+/** @fn matrix& matrix::pod_przekatna()
+ * @brief Wpisuje 1 pod główną przekątną, a poza tym 0.
+ * @details Każda komórka otrzymuje wynik i>j. Zwraca *this.
+ */
+/** @fn matrix& matrix::nad_przekatna()
+ * @brief Wpisuje 1 nad główną przekątną, a poza tym 0.
+ * @details Każda komórka otrzymuje wynik i<j. Zwraca *this.
+ */
+/** @fn matrix& matrix::szachownica()
+ * @brief Tworzy naprzemienny wzorzec rozpoczynający się od 1.
+ * @details Każda komórka otrzymuje (i+j+1)%2. Element (0,0) wynosi 1. Zwraca *this.
+ */
+/** @fn matrix matrix::operator+(int a, matrix& m)
+ * @brief Deklaracja: Dodawanie skalaru z lewej strony.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix matrix::operator*(int a, matrix& m)
+ * @brief Deklaracja: Mnożenie przez skalar z lewej strony.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix matrix::operator-(int a, matrix& m)
+ * @brief Deklaracja: Odejmowanie macierzy od skalaru.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn std::ostream& matrix::operator<<(std::ostream& o, matrix& m)
+ * @brief Deklaracja: Wypisywanie do strumienia.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator+(matrix& m)
+ * @brief Deklaracja: Dodawanie macierzy.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator*(matrix& m)
+ * @brief Deklaracja: Mnożenie macierzy.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator+(int a)
+ * @brief Deklaracja: Dodawanie skalaru do macierzy.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator*(int a)
+ * @brief Deklaracja: Mnożenie macierzy przez skalar.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator-(int a)
+ * @brief Deklaracja: Odejmowanie skalaru.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator++(int)
+ * @brief Deklaracja: Postinkrementacja.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator--(int)
+ * @brief Deklaracja: Postdekrementacja.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator+=(int a)
+ * @brief Deklaracja: Złożone dodawanie skalaru.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator-=(int a)
+ * @brief Deklaracja: Złożone odejmowanie skalaru.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator*=(int a)
+ * @brief Deklaracja: Złożone mnożenie przez skalar.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn matrix& matrix::operator()(double wartosc)
+ * @brief Deklaracja: Operator wywołania z liczbą double.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn bool matrix::operator==(const matrix& m)
+ * @brief Deklaracja: Równość macierzy.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn bool matrix::operator>(const matrix& m)
+ * @brief Deklaracja: Porównanie większości.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn bool matrix::operator<(const matrix& m)
+ * @brief Deklaracja: Porównanie mniejszości.
+ * @warning Deklaracja bez definicji. Wywołanie wymaga dostarczenia implementacji.
+ */
+/** @fn void sprawdz(bool warunek)
+ * @brief Globalna funkcja sprawdzająca z main.cpp.
+ * @details Dla false zgłasza runtime_error; dla true wraca bez komunikatu.
+ */
+/** @fn int main()
+ * @brief Uruchamia przykłady użycia klasy i wypisuje OK po ich zakończeniu.
+ */

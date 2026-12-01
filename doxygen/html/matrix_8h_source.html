@@ -1,0 +1,228 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>matrix: Plik źródłowy matrix.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">matrix
+   </div>
+   <div id="projectbrief">Macierze kwadratowe — dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('matrix_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">matrix.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="matrix_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef MATRIX_MATRIX_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define MATRIX_MATRIX_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;iosfwd&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="};">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="classmatrix.html">    8</a></span><span class="keyword">class </span><a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a> {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classmatrix.html#a9c6cbaf9d0d46a0a72649698325d245e">   10</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="classmatrix.html#a9c6cbaf9d0d46a0a72649698325d245e">n</a> = 0;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="classmatrix.html#a7696b182ff907b4d29dcda3cbe67a7ea">   11</a></span>    std::size_t <a class="code hl_variable" href="classmatrix.html#a7696b182ff907b4d29dcda3cbe67a7ea">pojemnosc</a> = 0;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="classmatrix.html#af989f78d8d8b32c1a0bc74dc6ca0a118">   12</a></span>    std::unique_ptr&lt;int[]&gt; <a class="code hl_variable" href="classmatrix.html#af989f78d8d8b32c1a0bc74dc6ca0a118">dane</a>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classmatrix.html#a5334c56b4b577e044cc45027d7568a8d">sprawdz</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">   17</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>();</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="classmatrix.html#a9c6cbaf9d0d46a0a72649698325d245e">n</a>);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="classmatrix.html#a9c6cbaf9d0d46a0a72649698325d245e">n</a>, <span class="keywordtype">int</span>* t);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>(<span class="keyword">const</span> <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classmatrix.html#a8a2522496ff0ef7096ffcfdc851b85a1">   21</a></span>    <a class="code hl_function" href="classmatrix.html#a8a2522496ff0ef7096ffcfdc851b85a1">~matrix</a>();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a7b944bf7f5476dace7ef21b5701fca36">alokuj</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="classmatrix.html#a9c6cbaf9d0d46a0a72649698325d245e">n</a>);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a31963b63c69325251b6c13f8255d9f41">wstaw</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> wartosc);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classmatrix.html#a94ef42c920c59a1646ba53ed99335c3f">pokaz</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a8a34328ed63326e518b0a9464669db8b">dowroc</a>();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a6c5c487325c330eb33917febb9b1028e">losuj</a>();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a6c5c487325c330eb33917febb9b1028e">losuj</a>(<span class="keywordtype">int</span> x);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#aab5fade1c48b61a144ad8e25ae4f302a">diagonalna</a>(<span class="keywordtype">int</span>* t);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a08fcafa4e7c0166bb321b517a4222d13">diagonalna_k</a>(<span class="keywordtype">int</span> k, <span class="keywordtype">int</span>* t);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#aa297997cefcb0d7c3330f2f3389b1d1a">kolumna</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span>* t);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a768ffade13a139c0e0fb522c2c7ba4b2">wiersz</a>(<span class="keywordtype">int</span> y, <span class="keywordtype">int</span>* t);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#af86f4e67670587c4dd30880aaca4a8df">przekatna</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#aa54368bc7d54d4ab654fab286a98d508">pod_przekatna</a>();</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#aed37ce7cd9e6b4a0eee675e833dee1ee">nad_przekatna</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a54b8e932aede59c9c54b31deed3b0764">szachownica</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classmatrix.html#a711f1d52f70d592dcf2670c3fc7598a9">   38</a></span>    <span class="keyword">friend</span> <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a> <a class="code hl_friend" href="classmatrix.html#a711f1d52f70d592dcf2670c3fc7598a9">operator+</a>(<span class="keywordtype">int</span> a, <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classmatrix.html#a4cdb71e0bc2dd8f4f07302f5bb1056a6">   39</a></span>    <span class="keyword">friend</span> <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a> <a class="code hl_friend" href="classmatrix.html#a4cdb71e0bc2dd8f4f07302f5bb1056a6">operator*</a>(<span class="keywordtype">int</span> a, <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classmatrix.html#ac7bc63f68e73ed544fc255561975cfac">   40</a></span>    <span class="keyword">friend</span> <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a> <a class="code hl_friend" href="classmatrix.html#ac7bc63f68e73ed544fc255561975cfac">operator-</a>(<span class="keywordtype">int</span> a, <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classmatrix.html#a625fd7d8de973b022b66a66b403c636d">   41</a></span>    <span class="keyword">friend</span> std::ostream&amp; <a class="code hl_friend" href="classmatrix.html#a625fd7d8de973b022b66a66b403c636d">operator&lt;&lt;</a>(std::ostream&amp; o, <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classmatrix.html#a8326ab4e1686f57ab59a6700a583c2f9">   43</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a8326ab4e1686f57ab59a6700a583c2f9">operator+</a>(<a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classmatrix.html#a24c54954e216cb172b27ff8e12fe5fd8">   44</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a24c54954e216cb172b27ff8e12fe5fd8">operator*</a>(<a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classmatrix.html#acd9b9ed9da0ebab5e510dd93eaeed60c">   45</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#acd9b9ed9da0ebab5e510dd93eaeed60c">operator+</a>(<span class="keywordtype">int</span> a);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classmatrix.html#afed596d22e75cad1eaaa6670660ac6d0">   46</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#afed596d22e75cad1eaaa6670660ac6d0">operator*</a>(<span class="keywordtype">int</span> a);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classmatrix.html#a37a81117b54beacd66c3df8bc7422fce">   47</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a37a81117b54beacd66c3df8bc7422fce">operator-</a>(<span class="keywordtype">int</span> a);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classmatrix.html#a82067ae69b13c6cc657136eed6bb98c7">   49</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a82067ae69b13c6cc657136eed6bb98c7">operator++</a>(<span class="keywordtype">int</span>);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classmatrix.html#a47d81e0d75a2eccd74ba4f9881e59a59">   50</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a47d81e0d75a2eccd74ba4f9881e59a59">operator--</a>(<span class="keywordtype">int</span>);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classmatrix.html#a08c68be61d5f1778e80bdc40ccd559d5">   51</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a08c68be61d5f1778e80bdc40ccd559d5">operator+=</a>(<span class="keywordtype">int</span> a);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classmatrix.html#a47ae9966139ba04f06029ccfd8e519b5">   52</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a47ae9966139ba04f06029ccfd8e519b5">operator-=</a>(<span class="keywordtype">int</span> a);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classmatrix.html#a14075d1440db6f6b9f9c7d5635392e4f">   53</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a14075d1440db6f6b9f9c7d5635392e4f">operator*=</a>(<span class="keywordtype">int</span> a);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classmatrix.html#a1d4884b078eb8ffeed072825535d018e">   54</a></span>    <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; <a class="code hl_function" href="classmatrix.html#a1d4884b078eb8ffeed072825535d018e">operator()</a>(<span class="keywordtype">double</span> wartosc);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classmatrix.html#a82698971c516d1b04c0673b98ea3218a">   56</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classmatrix.html#a82698971c516d1b04c0673b98ea3218a">operator==</a>(<span class="keyword">const</span> <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classmatrix.html#a205404680c7bfb0cca3c2d20a229e853">   57</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classmatrix.html#a205404680c7bfb0cca3c2d20a229e853">operator&gt;</a>(<span class="keyword">const</span> <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classmatrix.html#a928e4e42fb07cd5327a359393bcf2530">   58</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classmatrix.html#a928e4e42fb07cd5327a359393bcf2530">operator&lt;</a>(<span class="keyword">const</span> <a class="code hl_function" href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix</a>&amp; m);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">#endif </span><span class="comment">//MATRIX_MATRIX_H</span></div>
+<div class="ttc" id="aclassmatrix_html_a08c68be61d5f1778e80bdc40ccd559d5"><div class="ttname"><a href="classmatrix.html#a08c68be61d5f1778e80bdc40ccd559d5">matrix::operator+=</a></div><div class="ttdeci">matrix &amp; operator+=(int a)</div><div class="ttdoc">Deklaracja: Złożone dodawanie skalaru.</div></div>
+<div class="ttc" id="aclassmatrix_html_a08fcafa4e7c0166bb321b517a4222d13"><div class="ttname"><a href="classmatrix.html#a08fcafa4e7c0166bb321b517a4222d13">matrix::diagonalna_k</a></div><div class="ttdeci">matrix &amp; diagonalna_k(int k, int *t)</div><div class="ttdoc">Wpisuje przesuniętą przekątną i zeruje pozostałe komórki.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00113">matrix.cpp:113</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a14075d1440db6f6b9f9c7d5635392e4f"><div class="ttname"><a href="classmatrix.html#a14075d1440db6f6b9f9c7d5635392e4f">matrix::operator*=</a></div><div class="ttdeci">matrix &amp; operator*=(int a)</div><div class="ttdoc">Deklaracja: Złożone mnożenie przez skalar.</div></div>
+<div class="ttc" id="aclassmatrix_html_a1d4884b078eb8ffeed072825535d018e"><div class="ttname"><a href="classmatrix.html#a1d4884b078eb8ffeed072825535d018e">matrix::operator()</a></div><div class="ttdeci">matrix &amp; operator()(double wartosc)</div><div class="ttdoc">Deklaracja: Operator wywołania z liczbą double.</div></div>
+<div class="ttc" id="aclassmatrix_html_a205404680c7bfb0cca3c2d20a229e853"><div class="ttname"><a href="classmatrix.html#a205404680c7bfb0cca3c2d20a229e853">matrix::operator&gt;</a></div><div class="ttdeci">bool operator&gt;(const matrix &amp;m)</div><div class="ttdoc">Deklaracja: Porównanie większości.</div></div>
+<div class="ttc" id="aclassmatrix_html_a24c54954e216cb172b27ff8e12fe5fd8"><div class="ttname"><a href="classmatrix.html#a24c54954e216cb172b27ff8e12fe5fd8">matrix::operator*</a></div><div class="ttdeci">matrix &amp; operator*(matrix &amp;m)</div><div class="ttdoc">Deklaracja: Mnożenie macierzy.</div></div>
+<div class="ttc" id="aclassmatrix_html_a31963b63c69325251b6c13f8255d9f41"><div class="ttname"><a href="classmatrix.html#a31963b63c69325251b6c13f8255d9f41">matrix::wstaw</a></div><div class="ttdeci">matrix &amp; wstaw(int x, int y, int wartosc)</div><div class="ttdoc">Wpisuje wartość do komórki o indeksie x*n+y.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00052">matrix.cpp:52</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a37a81117b54beacd66c3df8bc7422fce"><div class="ttname"><a href="classmatrix.html#a37a81117b54beacd66c3df8bc7422fce">matrix::operator-</a></div><div class="ttdeci">matrix &amp; operator-(int a)</div><div class="ttdoc">Deklaracja: Odejmowanie skalaru.</div></div>
+<div class="ttc" id="aclassmatrix_html_a47ae9966139ba04f06029ccfd8e519b5"><div class="ttname"><a href="classmatrix.html#a47ae9966139ba04f06029ccfd8e519b5">matrix::operator-=</a></div><div class="ttdeci">matrix &amp; operator-=(int a)</div><div class="ttdoc">Deklaracja: Złożone odejmowanie skalaru.</div></div>
+<div class="ttc" id="aclassmatrix_html_a47d81e0d75a2eccd74ba4f9881e59a59"><div class="ttname"><a href="classmatrix.html#a47d81e0d75a2eccd74ba4f9881e59a59">matrix::operator--</a></div><div class="ttdeci">matrix &amp; operator--(int)</div><div class="ttdoc">Deklaracja: Postdekrementacja.</div></div>
+<div class="ttc" id="aclassmatrix_html_a4cdb71e0bc2dd8f4f07302f5bb1056a6"><div class="ttname"><a href="classmatrix.html#a4cdb71e0bc2dd8f4f07302f5bb1056a6">matrix::operator*</a></div><div class="ttdeci">friend matrix operator*(int a, matrix &amp;m)</div><div class="ttdoc">Deklaracja: Mnożenie przez skalar z lewej strony.</div></div>
+<div class="ttc" id="aclassmatrix_html_a4daf70b1506ea976352f20e4322a9c17"><div class="ttname"><a href="classmatrix.html#a4daf70b1506ea976352f20e4322a9c17">matrix::matrix</a></div><div class="ttdeci">matrix()</div><div class="ttdoc">Tworzy pusty obiekt bez alokacji.</div></div>
+<div class="ttc" id="aclassmatrix_html_a5334c56b4b577e044cc45027d7568a8d"><div class="ttname"><a href="classmatrix.html#a5334c56b4b577e044cc45027d7568a8d">matrix::sprawdz</a></div><div class="ttdeci">void sprawdz(int x, int y) const</div><div class="ttdoc">Kontroluje indeksy wiersza i kolumny.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00047">matrix.cpp:47</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a54b8e932aede59c9c54b31deed3b0764"><div class="ttname"><a href="classmatrix.html#a54b8e932aede59c9c54b31deed3b0764">matrix::szachownica</a></div><div class="ttdeci">matrix &amp; szachownica()</div><div class="ttdoc">Tworzy naprzemienny wzorzec rozpoczynający się od 1.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00141">matrix.cpp:141</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a625fd7d8de973b022b66a66b403c636d"><div class="ttname"><a href="classmatrix.html#a625fd7d8de973b022b66a66b403c636d">matrix::operator&lt;&lt;</a></div><div class="ttdeci">friend std::ostream &amp; operator&lt;&lt;(std::ostream &amp;o, matrix &amp;m)</div><div class="ttdoc">Deklaracja: Wypisywanie do strumienia.</div></div>
+<div class="ttc" id="aclassmatrix_html_a6c5c487325c330eb33917febb9b1028e"><div class="ttname"><a href="classmatrix.html#a6c5c487325c330eb33917febb9b1028e">matrix::losuj</a></div><div class="ttdeci">matrix &amp; losuj()</div><div class="ttdoc">Wypełnia wszystkie elementy cyframi 0..9.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00085">matrix.cpp:85</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a711f1d52f70d592dcf2670c3fc7598a9"><div class="ttname"><a href="classmatrix.html#a711f1d52f70d592dcf2670c3fc7598a9">matrix::operator+</a></div><div class="ttdeci">friend matrix operator+(int a, matrix &amp;m)</div><div class="ttdoc">Deklaracja: Dodawanie skalaru z lewej strony.</div></div>
+<div class="ttc" id="aclassmatrix_html_a768ffade13a139c0e0fb522c2c7ba4b2"><div class="ttname"><a href="classmatrix.html#a768ffade13a139c0e0fb522c2c7ba4b2">matrix::wiersz</a></div><div class="ttdeci">matrix &amp; wiersz(int y, int *t)</div><div class="ttdoc">Wpisuje tablicę do wybranego wiersza.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00070">matrix.cpp:70</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a7696b182ff907b4d29dcda3cbe67a7ea"><div class="ttname"><a href="classmatrix.html#a7696b182ff907b4d29dcda3cbe67a7ea">matrix::pojemnosc</a></div><div class="ttdeci">std::size_t pojemnosc</div><div class="ttdoc">Liczba zaalokowanych elementów int.</div><div class="ttdef"><b>Definicja</b> <a href="#l00011">matrix.h:11</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a7b944bf7f5476dace7ef21b5701fca36"><div class="ttname"><a href="classmatrix.html#a7b944bf7f5476dace7ef21b5701fca36">matrix::alokuj</a></div><div class="ttdeci">matrix &amp; alokuj(int n)</div><div class="ttdoc">Ustawia wymiar i alokuje pamięć tylko, gdy brakuje pojemności.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00032">matrix.cpp:32</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a82067ae69b13c6cc657136eed6bb98c7"><div class="ttname"><a href="classmatrix.html#a82067ae69b13c6cc657136eed6bb98c7">matrix::operator++</a></div><div class="ttdeci">matrix &amp; operator++(int)</div><div class="ttdoc">Deklaracja: Postinkrementacja.</div></div>
+<div class="ttc" id="aclassmatrix_html_a82698971c516d1b04c0673b98ea3218a"><div class="ttname"><a href="classmatrix.html#a82698971c516d1b04c0673b98ea3218a">matrix::operator==</a></div><div class="ttdeci">bool operator==(const matrix &amp;m)</div><div class="ttdoc">Deklaracja: Równość macierzy.</div></div>
+<div class="ttc" id="aclassmatrix_html_a8326ab4e1686f57ab59a6700a583c2f9"><div class="ttname"><a href="classmatrix.html#a8326ab4e1686f57ab59a6700a583c2f9">matrix::operator+</a></div><div class="ttdeci">matrix &amp; operator+(matrix &amp;m)</div><div class="ttdoc">Deklaracja: Dodawanie macierzy.</div></div>
+<div class="ttc" id="aclassmatrix_html_a8a2522496ff0ef7096ffcfdc851b85a1"><div class="ttname"><a href="classmatrix.html#a8a2522496ff0ef7096ffcfdc851b85a1">matrix::~matrix</a></div><div class="ttdeci">~matrix()</div><div class="ttdoc">Zwalnia zasoby przez domyślny destruktor.</div></div>
+<div class="ttc" id="aclassmatrix_html_a8a34328ed63326e518b0a9464669db8b"><div class="ttname"><a href="classmatrix.html#a8a34328ed63326e518b0a9464669db8b">matrix::dowroc</a></div><div class="ttdeci">matrix &amp; dowroc()</div><div class="ttdoc">Transponuje macierz w miejscu.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00077">matrix.cpp:77</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a928e4e42fb07cd5327a359393bcf2530"><div class="ttname"><a href="classmatrix.html#a928e4e42fb07cd5327a359393bcf2530">matrix::operator&lt;</a></div><div class="ttdeci">bool operator&lt;(const matrix &amp;m)</div><div class="ttdoc">Deklaracja: Porównanie mniejszości.</div></div>
+<div class="ttc" id="aclassmatrix_html_a94ef42c920c59a1646ba53ed99335c3f"><div class="ttname"><a href="classmatrix.html#a94ef42c920c59a1646ba53ed99335c3f">matrix::pokaz</a></div><div class="ttdeci">int pokaz(int x, int y)</div><div class="ttdoc">Odczytuje wartość elementu z kontrolą indeksów.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00058">matrix.cpp:58</a></div></div>
+<div class="ttc" id="aclassmatrix_html_a9c6cbaf9d0d46a0a72649698325d245e"><div class="ttname"><a href="classmatrix.html#a9c6cbaf9d0d46a0a72649698325d245e">matrix::n</a></div><div class="ttdeci">int n</div><div class="ttdoc">Wymiar logiczny; 0 oznacza pusty obiekt.</div><div class="ttdef"><b>Definicja</b> <a href="#l00010">matrix.h:10</a></div></div>
+<div class="ttc" id="aclassmatrix_html_aa297997cefcb0d7c3330f2f3389b1d1a"><div class="ttname"><a href="classmatrix.html#aa297997cefcb0d7c3330f2f3389b1d1a">matrix::kolumna</a></div><div class="ttdeci">matrix &amp; kolumna(int x, int *t)</div><div class="ttdoc">Wpisuje tablicę do wybranej kolumny.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00063">matrix.cpp:63</a></div></div>
+<div class="ttc" id="aclassmatrix_html_aa54368bc7d54d4ab654fab286a98d508"><div class="ttname"><a href="classmatrix.html#aa54368bc7d54d4ab654fab286a98d508">matrix::pod_przekatna</a></div><div class="ttdeci">matrix &amp; pod_przekatna()</div><div class="ttdoc">Wpisuje 1 pod główną przekątną, a poza tym 0.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00129">matrix.cpp:129</a></div></div>
+<div class="ttc" id="aclassmatrix_html_aab5fade1c48b61a144ad8e25ae4f302a"><div class="ttname"><a href="classmatrix.html#aab5fade1c48b61a144ad8e25ae4f302a">matrix::diagonalna</a></div><div class="ttdeci">matrix &amp; diagonalna(int *t)</div><div class="ttdoc">Wpisuje tablicę na główną przekątną, a poza nią zera.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00109">matrix.cpp:109</a></div></div>
+<div class="ttc" id="aclassmatrix_html_ac7bc63f68e73ed544fc255561975cfac"><div class="ttname"><a href="classmatrix.html#ac7bc63f68e73ed544fc255561975cfac">matrix::operator-</a></div><div class="ttdeci">friend matrix operator-(int a, matrix &amp;m)</div><div class="ttdoc">Deklaracja: Odejmowanie macierzy od skalaru.</div></div>
+<div class="ttc" id="aclassmatrix_html_acd9b9ed9da0ebab5e510dd93eaeed60c"><div class="ttname"><a href="classmatrix.html#acd9b9ed9da0ebab5e510dd93eaeed60c">matrix::operator+</a></div><div class="ttdeci">matrix &amp; operator+(int a)</div><div class="ttdoc">Deklaracja: Dodawanie skalaru do macierzy.</div></div>
+<div class="ttc" id="aclassmatrix_html_aed37ce7cd9e6b4a0eee675e833dee1ee"><div class="ttname"><a href="classmatrix.html#aed37ce7cd9e6b4a0eee675e833dee1ee">matrix::nad_przekatna</a></div><div class="ttdeci">matrix &amp; nad_przekatna()</div><div class="ttdoc">Wpisuje 1 nad główną przekątną, a poza tym 0.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00135">matrix.cpp:135</a></div></div>
+<div class="ttc" id="aclassmatrix_html_af86f4e67670587c4dd30880aaca4a8df"><div class="ttname"><a href="classmatrix.html#af86f4e67670587c4dd30880aaca4a8df">matrix::przekatna</a></div><div class="ttdeci">matrix &amp; przekatna()</div><div class="ttdoc">Wpisuje 1 na głównej przekątnej i 0 poza nią.</div><div class="ttdef"><b>Definicja</b> <a href="matrix_8cpp_source.html#l00123">matrix.cpp:123</a></div></div>
+<div class="ttc" id="aclassmatrix_html_af989f78d8d8b32c1a0bc74dc6ca0a118"><div class="ttname"><a href="classmatrix.html#af989f78d8d8b32c1a0bc74dc6ca0a118">matrix::dane</a></div><div class="ttdeci">std::unique_ptr&lt; int[]&gt; dane</div><div class="ttdoc">Wyłączny właściciel bufora tablicowego.</div><div class="ttdef"><b>Definicja</b> <a href="#l00012">matrix.h:12</a></div></div>
+<div class="ttc" id="aclassmatrix_html_afed596d22e75cad1eaaa6670660ac6d0"><div class="ttname"><a href="classmatrix.html#afed596d22e75cad1eaaa6670660ac6d0">matrix::operator*</a></div><div class="ttdeci">matrix &amp; operator*(int a)</div><div class="ttdoc">Deklaracja: Mnożenie macierzy przez skalar.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_173c9d3409069c63cbe471981da2586a.html">kod</a></li><li class="navelem"><a href="matrix_8h.html">matrix.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

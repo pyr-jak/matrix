@@ -1,0 +1,27 @@
+<map id="matrix.cpp" name="matrix.cpp">
+<area shape="rect" id="Node000001" title="Implementacja operacji klasy matrix." alt="" coords="468,5,560,31"/>
+<area shape="rect" id="Node000002" href="$matrix_8h.html" title="Deklaracja klasy matrix." alt="" coords="94,79,171,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="468,30,185,81,184,76,467,24"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="195,79,281,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="470,33,295,78,293,73,469,28"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="305,79,368,104"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="486,33,379,76,377,71,485,28"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="393,79,451,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="501,33,449,72,446,68,498,29"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="476,79,552,104"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="517,31,517,65,511,65,511,31"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="577,79,649,104"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="531,29,587,68,584,73,528,33"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="673,79,747,104"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="546,28,666,71,664,76,545,33"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="772,79,835,104"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="561,28,759,76,758,81,560,33"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="859,79,945,104"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="561,25,846,76,845,81,560,30"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,76,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="120,106,68,146,65,141,116,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="101,152,165,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="135,104,135,138,130,138,130,104"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="189,152,266,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="149,102,202,141,199,146,146,106"/>
+</map>

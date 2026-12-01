@@ -13,5 +13,11 @@ int main() {
     matrix a(2, t);
     matrix b(a);
     matrix c(30);
+    a.wstaw(1, 1, 8);
+    sprawdz(a.pokaz(1, 1) == 8);
+    sprawdz(b.pokaz(1, 1) == 4);
+    int r[] = {5, 6};
+    a.wiersz(0, r).kolumna(1, r);
+    sprawdz(a.pokaz(1, 1) == 6);
     std::cout << "OK\n";
 }

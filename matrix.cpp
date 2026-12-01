@@ -41,3 +41,33 @@ matrix& matrix::alokuj(int rozmiar) {
     n = rozmiar;
     return *this;
 }
+
+void matrix::sprawdz(int x, int y) const {
+    if (x < 0 || y < 0 || x >= n || y >= n)
+        throw std::out_of_range("Indeks poza macierza");
+}
+
+matrix& matrix::wstaw(int x, int y, int wartosc) {
+    sprawdz(x, y);
+    dane[static_cast<std::size_t>(x) * n + y] = wartosc;
+    return *this;
+}
+
+int matrix::pokaz(int x, int y) {
+    sprawdz(x, y);
+    return dane[static_cast<std::size_t>(y) * n + x];
+}
+
+matrix& matrix::kolumna(int x, int* t) {
+    sprawdz(0, x);
+    if (!t) throw std::invalid_argument("Pusta tablica");
+    for (int i = 0; i < n; ++i) wstaw(i, x, t[i]);
+    return *this;
+}
+
+matrix& matrix::wiersz(int y, int* t) {
+    sprawdz(y, 0);
+    if (!t) throw std::invalid_argument("Pusta tablica");
+    for (int j = 0; j < n; ++j) wstaw(y, j, t[j]);
+    return *this;
+}

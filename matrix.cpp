@@ -105,3 +105,41 @@ matrix& matrix::losuj(int x) {
     }
     return *this;
 }
+
+matrix& matrix::diagonalna(int* t) {
+    return diagonalna_k(0, t);
+}
+
+matrix& matrix::diagonalna_k(int k, int* t) {
+    if (k <= -n || k >= n) throw std::out_of_range("Przekatna poza macierza");
+    if (!t) throw std::invalid_argument("Pusta tablica");
+    const int w = k < 0 ? -k : 0;
+    const int kol = k > 0 ? k : 0;
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i) dane[i] = 0;
+    for (int i = 0; i < n - std::abs(k); ++i) wstaw(w + i, kol + i, t[i]);
+    return *this;
+}
+
+matrix& matrix::przekatna() {
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n; ++j) wstaw(i, j, i == j);
+    return *this;
+}
+
+matrix& matrix::pod_przekatna() {
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n; ++j) wstaw(i, j, i > j);
+    return *this;
+}
+
+matrix& matrix::nad_przekatna() {
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n; ++j) wstaw(i, j, i < j);
+    return *this;
+}
+
+matrix& matrix::szachownica() {
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n; ++j) wstaw(i, j, (i + j + 1) % 2);
+    return *this;
+}

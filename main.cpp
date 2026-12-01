@@ -25,5 +25,13 @@ int main() {
     for (int i = 0; i < 30; ++i)
         for (int j = 0; j < 30; ++j)
             sprawdz(c.pokaz(i, j) >= 0 && c.pokaz(i, j) <= 9);
+    a.diagonalna(r);
+    sprawdz(a.pokaz(0, 0) == 5 && a.pokaz(0, 1) == 0);
+    a.diagonalna_k(1, r);
+    sprawdz(a.pokaz(0, 1) == 5);
+    a.diagonalna_k(-1, r);
+    sprawdz(a.pokaz(1, 0) == 5);
+    a.przekatna().pod_przekatna().nad_przekatna().szachownica();
+    sprawdz(a.pokaz(0, 1) != a.pokaz(0, 0));
     std::cout << "OK\n";
 }

@@ -19,5 +19,11 @@ int main() {
     int r[] = {5, 6};
     a.wiersz(0, r).kolumna(1, r);
     sprawdz(a.pokaz(1, 1) == 6);
+    a.wstaw(0, 1, 7).wstaw(1, 0, 9).dowroc();
+    sprawdz(a.pokaz(0, 1) == 9 && a.pokaz(1, 0) == 7);
+    c.losuj().losuj(10);
+    for (int i = 0; i < 30; ++i)
+        for (int j = 0; j < 30; ++j)
+            sprawdz(c.pokaz(i, j) >= 0 && c.pokaz(i, j) <= 9);
     std::cout << "OK\n";
 }

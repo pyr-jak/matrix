@@ -5,6 +5,8 @@
 #include <limits>
 #include <ostream>
 #include <random>
+#include <numeric>
+#include <vector>
 #include <stdexcept>
 
 matrix::matrix() = default;
@@ -55,7 +57,7 @@ matrix& matrix::wstaw(int x, int y, int wartosc) {
 
 int matrix::pokaz(int x, int y) {
     sprawdz(x, y);
-    return dane[static_cast<std::size_t>(y) * n + x];
+    return dane[static_cast<std::size_t>(x) * n + y];
 }
 
 matrix& matrix::kolumna(int x, int* t) {
@@ -69,5 +71,37 @@ matrix& matrix::wiersz(int y, int* t) {
     sprawdz(y, 0);
     if (!t) throw std::invalid_argument("Pusta tablica");
     for (int j = 0; j < n; ++j) wstaw(y, j, t[j]);
+    return *this;
+}
+
+matrix& matrix::dowroc() {
+    for (int i = 0; i < n; ++i)
+        for (int j = i + 1; j < n; ++j)
+            std::swap(dane[static_cast<std::size_t>(i) * n + j],
+                      dane[static_cast<std::size_t>(j) * n + i]);
+    return *this;
+}
+
+matrix& matrix::losuj() {
+    std::mt19937 generator(std::random_device{}());
+    std::uniform_int_distribution<int> cyfra(0, 9);
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] = cyfra(generator);
+    return *this;
+}
+
+matrix& matrix::losuj(int x) {
+    const auto liczba = static_cast<std::size_t>(n) * n;
+    if (x < 0 || static_cast<std::size_t>(x) > liczba)
+        throw std::invalid_argument("Nieprawidlowa liczba losowan");
+    std::mt19937 generator(std::random_device{}());
+    std::uniform_int_distribution<int> cyfra(0, 9);
+    std::vector<std::size_t> miejsca(liczba);
+    std::iota(miejsca.begin(), miejsca.end(), 0);
+    for (std::size_t i = 0; i < static_cast<std::size_t>(x); ++i) {
+        std::uniform_int_distribution<std::size_t> pozycja(i, liczba - 1);
+        std::swap(miejsca[i], miejsca[pozycja(generator)]);
+        dane[miejsca[i]] = cyfra(generator);
+    }
     return *this;
 }

@@ -11,11 +11,13 @@ private:
     std::size_t pojemnosc = 0;
     std::unique_ptr<int[]> dane;
 
+    void sprawdz(int x, int y) const;
+
 public:
     matrix();
     matrix(int n);
     matrix(int n, int* t);
-    matrix(matrix& m);
+    matrix(const matrix& m);
     ~matrix();
 
     matrix& alokuj(int n);

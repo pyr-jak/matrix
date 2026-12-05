@@ -143,3 +143,75 @@ matrix& matrix::szachownica() {
         for (int j = 0; j < n; ++j) wstaw(i, j, (i + j + 1) % 2);
     return *this;
 }
+
+matrix operator+(int a, matrix& m) {
+    return m;
+}
+
+matrix operator*(int a, matrix& m) {
+    return m;
+}
+
+matrix operator-(int a, matrix& m) {
+    return m;
+}
+
+std::ostream& operator<<(std::ostream& o, matrix& m) {
+    return o;
+}
+
+matrix& matrix::operator+(matrix& m) {
+    return *this;
+}
+
+matrix& matrix::operator*(matrix& m) {
+    return *this;
+}
+
+matrix& matrix::operator+(int a) {
+    return *this;
+}
+
+matrix& matrix::operator*(int a) {
+    return *this;
+}
+
+matrix& matrix::operator-(int a) {
+    return *this;
+}
+
+matrix& matrix::operator++(int) {
+    return *this;
+}
+
+matrix& matrix::operator--(int) {
+    return *this;
+}
+
+matrix& matrix::operator+=(int a) {
+    return *this;
+}
+
+matrix& matrix::operator-=(int a) {
+    return *this;
+}
+
+matrix& matrix::operator*=(int a) {
+    return *this;
+}
+
+matrix& matrix::operator()(double wartosc) {
+    return *this;
+}
+
+bool matrix::operator==(const matrix& m) {
+    return false;
+}
+
+bool matrix::operator>(const matrix& m) {
+    return false;
+}
+
+bool matrix::operator<(const matrix& m) {
+    return false;
+}

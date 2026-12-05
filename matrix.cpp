@@ -145,42 +145,78 @@ matrix& matrix::szachownica() {
 }
 
 matrix operator+(int a, matrix& m) {
-    return m;
+    matrix wynik(m);
+    for (std::size_t i = 0; i < static_cast<std::size_t>(wynik.n) * wynik.n; ++i)
+        wynik.dane[i] += a;
+    return wynik;
 }
 
 matrix operator*(int a, matrix& m) {
-    return m;
+    matrix wynik(m);
+    for (std::size_t i = 0; i < static_cast<std::size_t>(wynik.n) * wynik.n; ++i)
+        wynik.dane[i] *= a;
+    return wynik;
 }
 
 matrix operator-(int a, matrix& m) {
-    return m;
+    matrix wynik(m);
+    for (std::size_t i = 0; i < static_cast<std::size_t>(wynik.n) * wynik.n; ++i)
+        wynik.dane[i] = a - wynik.dane[i];
+    return wynik;
 }
 
 std::ostream& operator<<(std::ostream& o, matrix& m) {
+    for (int i = 0; i < m.n; ++i) {
+        for (int j = 0; j < m.n; ++j) o << m.pokaz(i, j) << ' ';
+        o << '\n';
+    }
     return o;
 }
 
 matrix& matrix::operator+(matrix& m) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] += m.dane[i];
     return *this;
 }
 
 matrix& matrix::operator*(matrix& m) {
+    matrix wynik(n);
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            wynik.dane[i * n + j] = 0;
+            for (int k = 0; k < n; ++k)
+                wynik.dane[i * n + j] += dane[i * n + k] * m.dane[k * n + j];
+        }
+    }
+
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] = wynik.dane[i];
+
     return *this;
 }
 
 matrix& matrix::operator+(int a) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] += a;
     return *this;
 }
 
 matrix& matrix::operator*(int a) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] *= a;
     return *this;
 }
 
 matrix& matrix::operator-(int a) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] -= a;
     return *this;
 }
 
 matrix& matrix::operator++(int) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i]++;
     return *this;
 }
 

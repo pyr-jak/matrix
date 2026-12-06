@@ -1,9 +1,0 @@
-<map id="matrix.h" name="matrix.h">
-<area shape="rect" id="Node000001" title="Deklaracja klasy matrix." alt="" coords="94,5,171,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,76,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,33,68,72,65,68,116,29"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="101,79,165,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,31,135,65,130,65,130,31"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="189,79,266,104"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,29,202,68,199,72,146,33"/>
-</map>

@@ -6,7 +6,7 @@
 #include <memory>
 
 // Bufor wierszowy: pierwszy indeks oznacza wiersz, drugi kolumne.
-// Dla zgodnosci z dotychczasowym API operatory +, - i * zmieniaja lewy obiekt.
+// Metody operatorowe +, - i * zmieniaja *this; int op matrix tworzy nowy wynik.
 class matrix {
 private:
     int n = 0;

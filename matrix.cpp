@@ -140,7 +140,7 @@ matrix& matrix::nad_przekatna() {
 
 matrix& matrix::szachownica() {
     for (int i = 0; i < n; ++i)
-        for (int j = 0; j < n; ++j) wstaw(i, j, (i + j + 1) % 2);
+        for (int j = 0; j < n; ++j) wstaw(i, j, (i + j) % 2);;
     return *this;
 }
 
@@ -174,12 +174,18 @@ std::ostream& operator<<(std::ostream& o, matrix& m) {
 }
 
 matrix& matrix::operator+(matrix& m) {
+    if (n != m.n)
+        throw std::invalid_argument("Rozne rozmiary macierzy");
+
     for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
         dane[i] += m.dane[i];
     return *this;
 }
 
 matrix& matrix::operator*(matrix& m) {
+    if (n != m.n)
+        throw std::invalid_argument("Rozne rozmiary macierzy");
+
     matrix wynik(n);
 
     for (int i = 0; i < n; ++i) {
@@ -261,7 +267,7 @@ bool matrix::operator==(const matrix& m) {
 }
 
 bool matrix::operator>(const matrix& m) {
-    if (n != m.n)
+    if (n == 0 || n != m.n)
         return false;
 
     for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
@@ -271,7 +277,7 @@ bool matrix::operator>(const matrix& m) {
 }
 
 bool matrix::operator<(const matrix& m) {
-    if (n != m.n)
+    if (n == 0 || n != m.n)
         return false;
 
     for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)

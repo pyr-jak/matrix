@@ -8,6 +8,7 @@
 #include <numeric>
 #include <vector>
 #include <stdexcept>
+#include <utility>
 
 matrix::matrix() = default;
 
@@ -15,7 +16,7 @@ matrix::matrix(int rozmiar) {
     alokuj(rozmiar);
 }
 
-matrix::matrix(int rozmiar, int* t) : matrix(rozmiar) {
+matrix::matrix(int rozmiar, const int* t) : matrix(rozmiar) {
     if (!t) throw std::invalid_argument("Pusta tablica");
     std::copy_n(t, static_cast<std::size_t>(n) * n, dane.get());
 }
@@ -25,6 +26,34 @@ matrix::matrix(const matrix& m) {
         alokuj(m.n);
         std::copy_n(m.dane.get(), static_cast<std::size_t>(n) * n, dane.get());
     }
+}
+
+void matrix::zamien(matrix& m) noexcept {
+    using std::swap;
+    swap(n, m.n);
+    swap(pojemnosc, m.pojemnosc);
+    swap(dane, m.dane);
+}
+
+matrix::matrix(matrix&& m) noexcept {
+    // Zamiana przenosi takze wymiar i pojemnosc; zrodlo staje sie puste.
+    zamien(m);
+}
+
+matrix& matrix::operator=(const matrix& m) {
+    if (this != &m) {
+        matrix kopia(m);
+        zamien(kopia); // Blad alokacji pozostawia dotychczasowy obiekt bez zmian.
+    }
+    return *this;
+}
+
+matrix& matrix::operator=(matrix&& m) noexcept {
+    if (this != &m) {
+        matrix przeniesiona(std::move(m));
+        zamien(przeniesiona);
+    }
+    return *this;
 }
 
 matrix::~matrix() = default;
@@ -55,19 +84,19 @@ matrix& matrix::wstaw(int x, int y, int wartosc) {
     return *this;
 }
 
-int matrix::pokaz(int x, int y) {
+int matrix::pokaz(int x, int y) const {
     sprawdz(x, y);
     return dane[static_cast<std::size_t>(x) * n + y];
 }
 
-matrix& matrix::kolumna(int x, int* t) {
+matrix& matrix::kolumna(int x, const int* t) {
     sprawdz(0, x);
     if (!t) throw std::invalid_argument("Pusta tablica");
     for (int i = 0; i < n; ++i) wstaw(i, x, t[i]);
     return *this;
 }
 
-matrix& matrix::wiersz(int y, int* t) {
+matrix& matrix::wiersz(int y, const int* t) {
     sprawdz(y, 0);
     if (!t) throw std::invalid_argument("Pusta tablica");
     for (int j = 0; j < n; ++j) wstaw(y, j, t[j]);
@@ -106,11 +135,11 @@ matrix& matrix::losuj(int x) {
     return *this;
 }
 
-matrix& matrix::diagonalna(int* t) {
+matrix& matrix::diagonalna(const int* t) {
     return diagonalna_k(0, t);
 }
 
-matrix& matrix::diagonalna_k(int k, int* t) {
+matrix& matrix::diagonalna_k(int k, const int* t) {
     if (k <= -n || k >= n) throw std::out_of_range("Przekatna poza macierza");
     if (!t) throw std::invalid_argument("Pusta tablica");
     const int w = k < 0 ? -k : 0;
@@ -144,28 +173,28 @@ matrix& matrix::szachownica() {
     return *this;
 }
 
-matrix operator+(int a, matrix& m) {
+matrix operator+(int a, const matrix& m) {
     matrix wynik(m);
     for (std::size_t i = 0; i < static_cast<std::size_t>(wynik.n) * wynik.n; ++i)
         wynik.dane[i] += a;
     return wynik;
 }
 
-matrix operator*(int a, matrix& m) {
+matrix operator*(int a, const matrix& m) {
     matrix wynik(m);
     for (std::size_t i = 0; i < static_cast<std::size_t>(wynik.n) * wynik.n; ++i)
         wynik.dane[i] *= a;
     return wynik;
 }
 
-matrix operator-(int a, matrix& m) {
+matrix operator-(int a, const matrix& m) {
     matrix wynik(m);
     for (std::size_t i = 0; i < static_cast<std::size_t>(wynik.n) * wynik.n; ++i)
         wynik.dane[i] = a - wynik.dane[i];
     return wynik;
 }
 
-std::ostream& operator<<(std::ostream& o, matrix& m) {
+std::ostream& operator<<(std::ostream& o, const matrix& m) {
     for (int i = 0; i < m.n; ++i) {
         for (int j = 0; j < m.n; ++j) o << m.pokaz(i, j) << ' ';
         o << '\n';
@@ -173,7 +202,7 @@ std::ostream& operator<<(std::ostream& o, matrix& m) {
     return o;
 }
 
-matrix& matrix::operator+(matrix& m) {
+matrix& matrix::operator+(const matrix& m) {
     if (n != m.n)
         throw std::invalid_argument("Rozne rozmiary macierzy");
 
@@ -182,7 +211,7 @@ matrix& matrix::operator+(matrix& m) {
     return *this;
 }
 
-matrix& matrix::operator*(matrix& m) {
+matrix& matrix::operator*(const matrix& m) {
     if (n != m.n)
         throw std::invalid_argument("Rozne rozmiary macierzy");
 
@@ -256,7 +285,7 @@ matrix& matrix::operator()(double wartosc) {
     return *this;
 }
 
-bool matrix::operator==(const matrix& m) {
+bool matrix::operator==(const matrix& m) const {
     if (n != m.n)
         return false;
 
@@ -266,7 +295,7 @@ bool matrix::operator==(const matrix& m) {
     return true;
 }
 
-bool matrix::operator>(const matrix& m) {
+bool matrix::operator>(const matrix& m) const {
     if (n == 0 || n != m.n)
         return false;
 
@@ -276,7 +305,7 @@ bool matrix::operator>(const matrix& m) {
     return true;
 }
 
-bool matrix::operator<(const matrix& m) {
+bool matrix::operator<(const matrix& m) const {
     if (n == 0 || n != m.n)
         return false;
 

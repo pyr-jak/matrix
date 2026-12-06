@@ -110,7 +110,7 @@ int main() {
         a.szachownica();
         for (int i = 0; i < n; ++i)
             for (int j = 0; j < n; ++j)
-                sprawdz(a.pokaz(i, j) == (i + j) % 2);
+                sprawdz(a.pokaz(i, j) == (i % 2 == j % 2));
 
         // Dodawanie i mnozenie macierzy.
         matrix x(n), y(n);

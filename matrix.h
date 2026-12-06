@@ -47,14 +47,18 @@ public:
     friend matrix operator-(int a, const matrix& m);
     friend std::ostream& operator<<(std::ostream& o, const matrix& m);
 
+    // Przepelnienie int zglasza overflow_error, pozostawiajac obiekt bez zmian.
     matrix& operator+(const matrix& m);
     matrix& operator*(const matrix& m);
     matrix& operator+(int a);
     matrix& operator*(int a);
     matrix& operator-(int a);
 
-    matrix& operator++(int);
-    matrix& operator--(int);
+    matrix& operator++();
+    matrix& operator--();
+    // Postfiks zwraca wartosc sprzed zmiany; prefiks zwraca biezacy obiekt.
+    matrix operator++(int);
+    matrix operator--(int);
     matrix& operator+=(int a);
     matrix& operator-=(int a);
     matrix& operator*=(int a);

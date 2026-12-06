@@ -221,33 +221,61 @@ matrix& matrix::operator++(int) {
 }
 
 matrix& matrix::operator--(int) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i]--;
     return *this;
 }
 
 matrix& matrix::operator+=(int a) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] += a;
     return *this;
 }
 
 matrix& matrix::operator-=(int a) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] -= a;
     return *this;
 }
 
 matrix& matrix::operator*=(int a) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] *= a;
     return *this;
 }
 
 matrix& matrix::operator()(double wartosc) {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        dane[i] += static_cast<int>(wartosc);
     return *this;
 }
 
 bool matrix::operator==(const matrix& m) {
-    return false;
+    if (n != m.n)
+        return false;
+
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        if (dane[i] != m.dane[i])
+            return false;
+    return true;
 }
 
 bool matrix::operator>(const matrix& m) {
-    return false;
+    if (n != m.n)
+        return false;
+
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        if (dane[i] <= m.dane[i])
+            return false;
+    return true;
 }
 
 bool matrix::operator<(const matrix& m) {
-    return false;
+    if (n != m.n)
+        return false;
+
+    for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
+        if (dane[i] >= m.dane[i])
+            return false;
+    return true;
 }

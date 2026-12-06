@@ -5,12 +5,17 @@
 #include <limits>
 #include <ostream>
 #include <random>
-#include <numeric>
-#include <vector>
+#include <unordered_set>
 #include <stdexcept>
 #include <utility>
 
 namespace {
+std::mt19937& generator_losowy() {
+    // Inicjalizacja raz na watek; kolejne wywolania kontynuuja stan generatora.
+    static thread_local std::mt19937 generator(std::random_device{}());
+    return generator;
+}
+
 int dodaj(int a, int b) {
     const int min = std::numeric_limits<int>::min();
     const int max = std::numeric_limits<int>::max();
@@ -50,8 +55,10 @@ matrix::matrix(int rozmiar) {
     alokuj(rozmiar);
 }
 
-matrix::matrix(int rozmiar, const int* t) : matrix(rozmiar) {
+matrix::matrix(int rozmiar, const int* t) {
+    // Odrzucenie pustego wejscia nie wymaga alokowania macierzy.
     if (!t) throw std::invalid_argument("Pusta tablica");
+    alokuj(rozmiar);
     std::copy_n(t, static_cast<std::size_t>(n) * n, dane.get());
 }
 
@@ -126,14 +133,14 @@ int matrix::pokaz(int x, int y) const {
 matrix& matrix::kolumna(int x, const int* t) {
     sprawdz(0, x);
     if (!t) throw std::invalid_argument("Pusta tablica");
-    for (int i = 0; i < n; ++i) wstaw(i, x, t[i]);
+    for (int i = 0; i < n; ++i) dane[static_cast<std::size_t>(i) * n + x] = t[i];
     return *this;
 }
 
 matrix& matrix::wiersz(int y, const int* t) {
     sprawdz(y, 0);
     if (!t) throw std::invalid_argument("Pusta tablica");
-    for (int j = 0; j < n; ++j) wstaw(y, j, t[j]);
+    std::copy_n(t, n, dane.get() + static_cast<std::size_t>(y) * n);
     return *this;
 }
 
@@ -146,7 +153,8 @@ matrix& matrix::dowroc() {
 }
 
 matrix& matrix::losuj() {
-    std::mt19937 generator(std::random_device{}());
+    if (n == 0) return *this;
+    auto& generator = generator_losowy();
     std::uniform_int_distribution<int> cyfra(0, 9);
     for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i)
         dane[i] = cyfra(generator);
@@ -157,14 +165,28 @@ matrix& matrix::losuj(int x) {
     const auto liczba = static_cast<std::size_t>(n) * n;
     if (x < 0 || static_cast<std::size_t>(x) > liczba)
         throw std::invalid_argument("Nieprawidlowa liczba losowan");
-    std::mt19937 generator(std::random_device{}());
+    if (x == 0) return *this;
+    if (static_cast<std::size_t>(x) == liczba) return losuj();
+
+    auto& generator = generator_losowy();
     std::uniform_int_distribution<int> cyfra(0, 9);
-    std::vector<std::size_t> miejsca(liczba);
-    std::iota(miejsca.begin(), miejsca.end(), 0);
-    for (std::size_t i = 0; i < static_cast<std::size_t>(x); ++i) {
-        std::uniform_int_distribution<std::size_t> pozycja(i, liczba - 1);
-        std::swap(miejsca[i], miejsca[pozycja(generator)]);
-        dane[miejsca[i]] = cyfra(generator);
+    const auto wybrane = static_cast<std::size_t>(x);
+    const bool dopelnienie = wybrane > liczba / 2;
+    const auto probka = dopelnienie ? liczba - wybrane : wybrane;
+    std::unordered_set<std::size_t> miejsca;
+    miejsca.reserve(probka);
+    // Floyd losuje bez powtorzen. Dla gestej probki pamietamy tylko pominiete
+    // pozycje: pamiec O(min(x, n*n-x)), oczekiwany czas calej metody O(x).
+    for (std::size_t j = liczba - probka; j < liczba; ++j) {
+        std::uniform_int_distribution<std::size_t> pozycja(0, j);
+        if (!miejsca.insert(pozycja(generator)).second) miejsca.insert(j);
+    }
+    // Dopiero po wszystkich alokacjach zmieniamy macierz.
+    if (dopelnienie) {
+        for (std::size_t i = 0; i < liczba; ++i)
+            if (miejsca.count(i) == 0) dane[i] = cyfra(generator);
+    } else {
+        for (auto indeks : miejsca) dane[indeks] = cyfra(generator);
     }
     return *this;
 }
@@ -179,31 +201,32 @@ matrix& matrix::diagonalna_k(int k, const int* t) {
     const int w = k < 0 ? -k : 0;
     const int kol = k > 0 ? k : 0;
     for (std::size_t i = 0; i < static_cast<std::size_t>(n) * n; ++i) dane[i] = 0;
-    for (int i = 0; i < n - std::abs(k); ++i) wstaw(w + i, kol + i, t[i]);
+    for (int i = 0; i < n - std::abs(k); ++i)
+        dane[static_cast<std::size_t>(w + i) * n + kol + i] = t[i];
     return *this;
 }
 
 matrix& matrix::przekatna() {
     for (int i = 0; i < n; ++i)
-        for (int j = 0; j < n; ++j) wstaw(i, j, i == j);
+        for (int j = 0; j < n; ++j) dane[static_cast<std::size_t>(i) * n + j] = i == j;
     return *this;
 }
 
 matrix& matrix::pod_przekatna() {
     for (int i = 0; i < n; ++i)
-        for (int j = 0; j < n; ++j) wstaw(i, j, i > j);
+        for (int j = 0; j < n; ++j) dane[static_cast<std::size_t>(i) * n + j] = i > j;
     return *this;
 }
 
 matrix& matrix::nad_przekatna() {
     for (int i = 0; i < n; ++i)
-        for (int j = 0; j < n; ++j) wstaw(i, j, i < j);
+        for (int j = 0; j < n; ++j) dane[static_cast<std::size_t>(i) * n + j] = i < j;
     return *this;
 }
 
 matrix& matrix::szachownica() {
     for (int i = 0; i < n; ++i)
-        for (int j = 0; j < n; ++j) wstaw(i, j, i % 2 == j % 2);
+        for (int j = 0; j < n; ++j) dane[static_cast<std::size_t>(i) * n + j] = i % 2 == j % 2;
     return *this;
 }
 
@@ -250,12 +273,14 @@ matrix& matrix::operator*(const matrix& m) {
 
     matrix wynik(n);
     const auto bok = static_cast<std::size_t>(n);
+    // Kolejnosc i-k-j przechodzi po ciaglych wierszach prawej macierzy i wyniku.
     for (std::size_t i = 0; i < bok; ++i) {
-        for (std::size_t j = 0; j < bok; ++j) {
-            for (std::size_t k = 0; k < bok; ++k) {
-                const int iloczyn = pomnoz(dane[i * bok + k], m.dane[k * bok + j]);
-                wynik.dane[i * bok + j] = dodaj(wynik.dane[i * bok + j], iloczyn);
-            }
+        int* wiersz_wyniku = wynik.dane.get() + i * bok;
+        for (std::size_t k = 0; k < bok; ++k) {
+            const int lewy = dane[i * bok + k];
+            const int* prawy_wiersz = m.dane.get() + k * bok;
+            for (std::size_t j = 0; j < bok; ++j)
+                wiersz_wyniku[j] = dodaj(wiersz_wyniku[j], pomnoz(lewy, prawy_wiersz[j]));
         }
     }
     // Oddzielny wynik obsluguje rowniez a * a i chroni dane po wyjatku.
